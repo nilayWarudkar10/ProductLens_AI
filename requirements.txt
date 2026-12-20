@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-dotenv
+tavily-python
+google-genai
+Pillow
+pymongo[srv]>=4.6
