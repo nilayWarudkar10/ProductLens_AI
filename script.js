@@ -1817,6 +1817,10 @@ function showPage(page) {
             }
         });
 
+    if (window.matchMedia('(max-width: 850px)').matches) {
+        setSidebarCollapsed(true);
+    }
+
     if (page === 'history') {
         loadHistory();
     }
@@ -1838,10 +1842,31 @@ function enterDashboard() {
     $('landing').hidden = true;
     $('dashboard').hidden = false;
 
+    setSidebarCollapsed(
+        window.matchMedia('(max-width: 850px)').matches
+    );
     showPage('verify');
 
     window.scrollTo(0, 0);
 }
+
+function setSidebarCollapsed(collapsed) {
+    const dashboard = $('dashboard');
+    const toggle = $('sidebar-toggle');
+
+    dashboard.classList.toggle('sidebar-collapsed', collapsed);
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute(
+        'aria-label',
+        collapsed ? 'Show navigation' : 'Hide navigation'
+    );
+}
+
+$('sidebar-toggle').onclick = () => {
+    setSidebarCollapsed(
+        !$('dashboard').classList.contains('sidebar-collapsed')
+    );
+};
 
 // ==========================================
 // RESTORE LOGIN SESSION
